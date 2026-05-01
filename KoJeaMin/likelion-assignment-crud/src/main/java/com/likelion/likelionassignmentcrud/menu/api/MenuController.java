@@ -37,6 +37,16 @@ public class MenuController {
         return ApiResTemplate.successResponse(SuccessCode.GET_SUCCESS, menuListResponseDto);
     }
 
+    // 특정 음식점별 메뉴 조회
+    @GetMapping("/restaurant/{restaurantId}")
+    @Operation(summary = "음식점별 메뉴 조회", description = "특정 음식점(ID)에 속한 모든 메뉴 목록을 조회합니다.")
+    public ApiResTemplate<MenuListResponseDto> menuFindAllByRestaurant(@PathVariable("restaurantId") Long restaurantId) {
+
+        MenuListResponseDto menuListResponseDto = menuService.menuFindAllByRestaurant(restaurantId);
+
+        return ApiResTemplate.successResponse(SuccessCode.GET_SUCCESS, menuListResponseDto);
+    }
+
     // 메뉴 ID로 상세 조회 (공통 응답 적용)
     @GetMapping("/{menuId}")
     @Operation(summary = "메뉴 상세 조회", description = "메뉴 ID로 특정 메뉴를 조회합니다.")
